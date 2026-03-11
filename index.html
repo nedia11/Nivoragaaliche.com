@@ -4,644 +4,687 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nivora Gaaliche — Haute Couture</title>
-  <meta name="description" content="Nivora Gaaliche — Where Elegance Rises. Haute couture for the confident woman." />
+  <meta name="description" content="Nivora Gaaliche — Where Elegance Rises. Exclusive Haute Couture." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
 
   <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollSmoother.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
 
   <!-- Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  PRELOADER                              -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     PRELOADER
+══════════════════════════════════════════ -->
 <div id="preloader">
-  <canvas id="preloader-canvas"></canvas>
-  <div id="preloader-logo">
-    <div class="logo-img-wrap">
-      <img src="https://www.genspark.ai/api/files/s/nhA4kg7I" alt="Nivora Gaaliche" class="preloader-logo-img" />
-    </div>
-    <div class="brand-name-reveal">NIVORA GAALICHE</div>
-    <div class="brand-sub-reveal">HAUTE COUTURE</div>
+  <canvas id="pre-canvas"></canvas>
+  <div id="pre-logo">
+    <!-- OFFICIAL LOGO — nhA4kg7I -->
+    <img src="https://www.genspark.ai/api/files/s/nhA4kg7I" alt="Nivora Gaaliche" id="pre-logo-img" />
+    <div id="pre-brand">NIVORA GAALICHE</div>
+    <div id="pre-sub">HAUTE COUTURE</div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  CURSOR                                 -->
-<!-- ═══════════════════════════════════════ -->
-<div id="cursor-outer"></div>
-<div id="cursor-inner"></div>
+<!-- ══════════════════════════════════════════
+     CURSOR
+══════════════════════════════════════════ -->
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  NAVIGATION                             -->
-<!-- ═══════════════════════════════════════ -->
-<nav id="navbar">
-  <div class="nav-logo">
-    <img src="https://www.genspark.ai/api/files/s/nhA4kg7I" alt="Nivora Gaaliche" />
-    <span>NIVORA GAALICHE</span>
-  </div>
-  <div class="nav-links">
-    <a href="#collection" class="nav-link">Collection</a>
-    <a href="#story" class="nav-link">Maison</a>
-    <a href="#atelier" class="nav-link">Atelier</a>
-    <a href="#private-order" class="nav-link">Commande Privée</a>
-    <a href="#contact" class="nav-link">Contact</a>
-  </div>
-  <div class="nav-burger">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
+<!-- ══════════════════════════════════════════
+     NAVIGATION  — Logo top-center
+══════════════════════════════════════════ -->
+<header id="site-header">
+  <nav id="navbar">
+    <!-- Left links -->
+    <div class="nav-side nav-left">
+      <a href="#collection" class="nav-link">Collection</a>
+      <a href="#featured" class="nav-link">Atelier</a>
+      <a href="#story" class="nav-link">Maison</a>
+    </div>
+
+    <!-- CENTER LOGO — Official brand logo nhA4kg7I -->
+    <a href="#hero" class="nav-logo-center" id="nav-logo-link">
+      <img src="https://www.genspark.ai/api/files/s/nhA4kg7I"
+           alt="Nivora Gaaliche"
+           id="nav-logo-img" />
+    </a>
+
+    <!-- Right links -->
+    <div class="nav-side nav-right">
+      <a href="#packaging" class="nav-link">Experience</a>
+      <a href="#order" class="nav-link">Private Order</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <!-- Mobile burger -->
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
 
 <!-- Mobile Menu -->
-<div id="mobile-menu">
-  <div class="mobile-menu-inner">
-    <a href="#collection" class="mobile-link">Collection</a>
-    <a href="#story" class="mobile-link">Maison</a>
-    <a href="#atelier" class="mobile-link">Atelier</a>
-    <a href="#private-order" class="mobile-link">Commande Privée</a>
-    <a href="#contact" class="mobile-link">Contact</a>
+<div id="mob-menu">
+  <div class="mob-inner">
+    <a href="#collection" class="mob-link">Collection</a>
+    <a href="#featured"   class="mob-link">Atelier</a>
+    <a href="#story"      class="mob-link">Maison</a>
+    <a href="#packaging"  class="mob-link">Experience</a>
+    <a href="#order"      class="mob-link">Private Order</a>
+    <a href="#contact"    class="mob-link">Contact</a>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  HERO SECTION                           -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
 <section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-fabric-bg">
-    <img src="https://www.genspark.ai/api/files/s/6eq5vnEV" alt="" class="hero-fabric" />
+  <canvas id="hero-particles"></canvas>
+
+  <!-- Fabric bg — burgundy phoenix brocade 6eq5vnEV -->
+  <div class="hero-bg">
+    <img src="https://www.genspark.ai/api/files/s/6eq5vnEV" alt="" class="hero-bg-img" />
+    <div class="hero-bg-overlay"></div>
   </div>
-  <div class="hero-overlay"></div>
 
   <div class="hero-content">
-    <div class="hero-eyebrow">MAISON DE HAUTE COUTURE</div>
+    <p class="hero-eyebrow">MAISON DE HAUTE COUTURE</p>
+
     <h1 class="hero-title" id="hero-title">
-      <span class="hero-letter" data-char="N">N</span><span class="hero-letter" data-char="I">I</span><span class="hero-letter" data-char="V">V</span><span class="hero-letter" data-char="O">O</span><span class="hero-letter" data-char="R">R</span><span class="hero-letter" data-char="A">A</span>
-      <span class="hero-space"> </span>
-      <span class="hero-letter" data-char="G">G</span><span class="hero-letter" data-char="A">A</span><span class="hero-letter" data-char="A">A</span><span class="hero-letter" data-char="L">L</span><span class="hero-letter" data-char="I">I</span><span class="hero-letter" data-char="C">C</span><span class="hero-letter" data-char="H">H</span><span class="hero-letter" data-char="E">E</span>
+      <span class="hl">N</span><span class="hl">I</span><span class="hl">V</span><span class="hl">O</span><span class="hl">R</span><span class="hl">A</span><span class="hl-space">&nbsp;</span><span class="hl">G</span><span class="hl">A</span><span class="hl">A</span><span class="hl">L</span><span class="hl">I</span><span class="hl">C</span><span class="hl">H</span><span class="hl">E</span>
     </h1>
-    <p class="hero-tagline">Where Elegance Rises</p>
-    <div class="hero-divider"><span></span><span class="divider-diamond"></span><span></span></div>
-    <a href="#collection" class="hero-cta">
+
+    <p class="hero-tagline"><em>Where Elegance Rises</em></p>
+
+    <div class="hero-rule">
+      <span class="rule-line"></span>
+      <span class="rule-gem">◆</span>
+      <span class="rule-line"></span>
+    </div>
+
+    <a href="#collection" class="btn-gold">
       <span>Explore the Collection</span>
-      <div class="cta-glow"></div>
     </a>
   </div>
 
-  <div class="hero-scroll-hint">
+  <div class="scroll-cue">
     <span>Scroll</span>
-    <div class="scroll-line"></div>
+    <div class="scroll-bar"></div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  MARQUEE STRIP                          -->
-<!-- ═══════════════════════════════════════ -->
-<div class="marquee-strip">
+<!-- ══════════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════════ -->
+<div class="marquee">
   <div class="marquee-track">
-    <span>HAUTE COUTURE</span>
-    <span class="marquee-diamond">◆</span>
-    <span>NIVORA GAALICHE</span>
-    <span class="marquee-diamond">◆</span>
-    <span>REBIRTH IN ELEGANCE</span>
-    <span class="marquee-diamond">◆</span>
-    <span>TIMELESS BEAUTY</span>
-    <span class="marquee-diamond">◆</span>
-    <span>HANDCRAFTED LUXURY</span>
-    <span class="marquee-diamond">◆</span>
-    <span>HAUTE COUTURE</span>
-    <span class="marquee-diamond">◆</span>
-    <span>NIVORA GAALICHE</span>
-    <span class="marquee-diamond">◆</span>
-    <span>REBIRTH IN ELEGANCE</span>
-    <span class="marquee-diamond">◆</span>
-    <span>TIMELESS BEAUTY</span>
-    <span class="marquee-diamond">◆</span>
-    <span>HANDCRAFTED LUXURY</span>
-    <span class="marquee-diamond">◆</span>
+    <span>HAUTE COUTURE</span><span class="gem">◆</span>
+    <span>NIVORA GAALICHE</span><span class="gem">◆</span>
+    <span>REBIRTH IN ELEGANCE</span><span class="gem">◆</span>
+    <span>TIMELESS BEAUTY</span><span class="gem">◆</span>
+    <span>HANDCRAFTED LUXURY</span><span class="gem">◆</span>
+    <span>HAUTE COUTURE</span><span class="gem">◆</span>
+    <span>NIVORA GAALICHE</span><span class="gem">◆</span>
+    <span>REBIRTH IN ELEGANCE</span><span class="gem">◆</span>
+    <span>TIMELESS BEAUTY</span><span class="gem">◆</span>
+    <span>HANDCRAFTED LUXURY</span><span class="gem">◆</span>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  SIGNATURE COLLECTION                   -->
-<!-- ═══════════════════════════════════════ -->
-<section id="collection">
-  <div class="section-header">
-    <div class="section-eyebrow">LA COLLECTION</div>
-    <h2 class="section-title">Signature Pieces</h2>
-    <p class="section-subtitle">Each creation is a testament to the art of haute couture — a dialogue between heritage and audacity.</p>
+<!-- ══════════════════════════════════════════
+     FEATURED DRESS  — Three.js 3D Rotation
+══════════════════════════════════════════ -->
+<section id="featured">
+  <div class="sec-header">
+    <span class="sec-eye">LA PIÈCE SIGNATURE</span>
+    <h2 class="sec-title">The Featured Creation</h2>
+    <p class="sec-sub">Click the dress to experience it in full cinematic 3D</p>
   </div>
 
-  <div class="collection-grid" id="collection-grid">
+  <!-- Featured dress display -->
+  <div class="featured-stage" id="featured-stage">
+    <!-- Main dress image shown by default -->
+    <div class="featured-dress-wrap" id="feat-dress-wrap">
+      <!-- Using the black + red roses dress as hero featured piece -->
+      <img src="https://www.genspark.ai/api/files/s/76UN0rna"
+           alt="Phénix Noir — Nivora Gaaliche"
+           id="feat-img"
+           class="feat-img" />
+      <div class="feat-glow"></div>
+      <div class="feat-spotlight"></div>
+      <div class="feat-click-hint">
+        <span>◆ Click to Experience</span>
+      </div>
+    </div>
 
-    <div class="dress-card" data-id="1"
-         data-name="Phénix Noir"
-         data-desc="A masterpiece of shadow and light, where black tulle meets crimson flora in a dance of eternal contrast."
-         data-fabric="Black Tulle · Hand-embroidered Velvet · Silk Lining"
-         data-edition="Limited to 3 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/76UN0rna">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <div class="featured-info">
+      <p class="feat-eyebrow">SIGNATURE PIECE</p>
+      <h3 class="feat-name" id="feat-name">Phénix Noir</h3>
+      <div class="feat-divider"></div>
+      <p class="feat-desc" id="feat-desc">Shadow and rose in eternal dance. A masterpiece of contrast where hand-embroidered crimson roses bloom across black tulle, embodying the phoenix spirit of Nivora Gaaliche.</p>
+      <div class="feat-meta">
+        <div class="feat-meta-item">
+          <span class="feat-meta-label">Matières</span>
+          <span class="feat-meta-val" id="feat-fabric">Black Tulle · Hand-embroidered Velvet · Silk</span>
+        </div>
+        <div class="feat-meta-item">
+          <span class="feat-meta-label">Édition</span>
+          <span class="feat-meta-val feat-edition" id="feat-edition">Limited to 3 pieces worldwide</span>
+        </div>
+      </div>
+      <button class="btn-gold" id="feat-3d-btn">
+        <span>Rotate in 3D</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     THREE.JS 3D DRESS VIEWER (full-screen)
+══════════════════════════════════════════ -->
+<div id="viewer-overlay">
+  <div id="viewer-close">✕</div>
+  <div id="viewer-label">
+    <span id="viewer-name"></span>
+    <span id="viewer-hint">Drag to rotate · Scroll to zoom</span>
+  </div>
+  <canvas id="viewer-canvas"></canvas>
+  <div id="viewer-cta-wrap">
+    <a href="#order" class="btn-gold" id="viewer-order-btn"><span>Request Private Order</span></a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     COLLECTION GRID
+══════════════════════════════════════════ -->
+<section id="collection">
+  <div class="sec-header">
+    <span class="sec-eye">LA COLLECTION</span>
+    <h2 class="sec-title">Signature Pieces</h2>
+    <p class="sec-sub">Each creation is a singular act of devotion — hours of handwork, the finest fabrics, the relentless pursuit of perfection.</p>
+  </div>
+
+  <div class="coll-grid" id="coll-grid">
+
+    <!-- DRESS 1 — Black tulle red roses ballgown: 76UN0rna -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/76UN0rna"
+      data-name="Phénix Noir"
+      data-desc="Shadow and rose in eternal dance. Black tulle meets hand-embroidered crimson roses in a sweeping ballgown that commands the room in silence."
+      data-fabric="Black Tulle · Hand-embroidered Velvet · Crystal Bodice"
+      data-edition="Limited to 3 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/76UN0rna" alt="Phénix Noir" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Phénix Noir</h3>
-        <p class="card-poetic">Shadow and rose in eternal dance</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Shadow and rose in eternal dance</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="2"
-         data-name="Aube Dorée"
-         data-desc="Born from dawn's first light, this golden mermaid gown cascades with luminous 3D florals, embodying the phoenix's rebirth."
-         data-fabric="Duchess Satin · 3D Silk Flowers · Gold Thread Embroidery"
-         data-edition="Limited to 5 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/FSykI1Qr">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 2 — Yellow mermaid 3D flowers cape: FSykI1Qr -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/FSykI1Qr"
+      data-name="Aube Dorée"
+      data-desc="Born from dawn's first light — a luminous mermaid silhouette cascades with 3D florals while a sheer cape flows like golden wings in motion."
+      data-fabric="Duchess Satin · 3D Silk Flowers · Gold Thread Embroidery · Cape"
+      data-edition="Limited to 5 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/FSykI1Qr" alt="Aube Dorée" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Aube Dorée</h3>
-        <p class="card-poetic">Reborn at dawn in liquid gold</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Reborn at dawn in liquid gold</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="3"
-         data-name="Jardin Secret"
-         data-desc="A secret garden blooms across ivory organza — delicate florals climb like poetry through sheer layers of dreams."
-         data-fabric="Ivory Organza · Hand-sewn Blooms · Silk Chiffon Layers"
-         data-edition="Limited to 4 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/NPqNp1Oh">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 3 — Floral ruffled organza ballgown: NPqNp1Oh -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/NPqNp1Oh"
+      data-name="Jardin Secret"
+      data-desc="A secret garden blooms across ivory organza — cascading ruffled tiers carry vivid florals in an impressionist vision of femininity."
+      data-fabric="Ivory Organza · Hand-painted Florals · Silk Chiffon Ruffles"
+      data-edition="Limited to 4 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/NPqNp1Oh" alt="Jardin Secret" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Jardin Secret</h3>
-        <p class="card-poetic">A bloom concealed in ivory dreams</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">A bloom concealed in ivory dreams</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="4"
-         data-name="Lumière Soleil"
-         data-desc="The sun captured in satin — bell sleeves cascade like golden wings while 3D roses rise from hem to horizon."
-         data-fabric="Butter-yellow Duchess Satin · 3D Roses · Hand-draped Sleeves"
-         data-edition="Limited to 3 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/5Api7Flb">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 4 — Yellow bell-sleeve satin mermaid: 5Api7Flb -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/5Api7Flb"
+      data-name="Lumière Soleil"
+      data-desc="The sun captured in butter-yellow satin — dramatic bell sleeves cascade like golden wings while 3D roses rise from the hem toward the sky."
+      data-fabric="Duchess Satin · 3D Silk Roses · Draped Bell Sleeves"
+      data-edition="Limited to 3 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/5Api7Flb" alt="Lumière Soleil" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Lumière Soleil</h3>
-        <p class="card-poetic">Sunlight sewn into silk</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Sunlight sewn into silk</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="5"
-         data-name="Minuit Violet"
-         data-desc="Where midnight meets velvet — black botanical lace traces dark forest silhouettes over deep plum, a study in nocturnal grace."
-         data-fabric="Black Botanical Lace · Deep Plum Velvet · Sheer Tulle"
-         data-edition="Limited to 2 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/gyrOsoS1">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 5 — Black+purple botanical lace: gyrOsoS1 -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/gyrOsoS1"
+      data-name="Minuit Violet"
+      data-desc="Where midnight meets velvet — black botanical lace traces dark forest silhouettes over deep plum, a study in nocturnal grace and mystery."
+      data-fabric="Black Botanical Lace · Deep Plum Velvet · Sheer Tulle Train"
+      data-edition="Limited to 2 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/gyrOsoS1" alt="Minuit Violet" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Minuit Violet</h3>
-        <p class="card-poetic">Midnight draped in forest whispers</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Midnight draped in forest whispers</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="6"
-         data-name="Rose Impériale"
-         data-desc="An empire of roses unfurls across champagne tulle — a ballgown that commands rooms before the wearer speaks a word."
-         data-fabric="Champagne Tulle · Hand-sewn Roses · Crystal Bodice"
-         data-edition="Limited to 4 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/WhLM2xlZ">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 6 — Ivory+roses ballgown: WhLM2xlZ -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/WhLM2xlZ"
+      data-name="Rose Impériale"
+      data-desc="An empire of roses unfurls across champagne tulle — handcrafted blooms and dark floral branches weave a ballgown of untamed romantic beauty."
+      data-fabric="Champagne Tulle · Hand-sewn Blooms · Velvet Bodice · Long Train"
+      data-edition="Limited to 4 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/WhLM2xlZ" alt="Rose Impériale" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Rose Impériale</h3>
-        <p class="card-poetic">A kingdom of roses, silently sovereign</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">A kingdom of roses, silently sovereign</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="7"
-         data-name="Cristal Brûlé"
-         data-desc="Every crystal tells a story of fire — this blush gown burns with thousands of hand-set crystals, each placed with singular devotion."
-         data-fabric="Blush Tulle · Hand-set Swarovski Crystals · Boned Corset"
-         data-edition="Limited to 2 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/8FteJTrR">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 7 — Blush crystal mermaid: 8FteJTrR -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/8FteJTrR"
+      data-name="Cristal Brûlé"
+      data-desc="Every crystal tells a story of fire — this blush mermaid burns with thousands of hand-set crystals, each placed with singular devotion and precision."
+      data-fabric="Blush Tulle · Hand-set Crystals · Boned Corset · Mermaid Silhouette"
+      data-edition="Limited to 2 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/8FteJTrR" alt="Cristal Brûlé" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Cristal Brûlé</h3>
-        <p class="card-poetic">Fire crystallized into wearable light</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Fire crystallized into wearable light</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="8"
-         data-name="Aile d'Ivoire"
-         data-desc="Ivory and plum in breathtaking tension — sculptural petals lift from the skirt like wings preparing for flight."
-         data-fabric="Ivory Silk · Deep Plum Velvet Folds · Hand-sculpted Petals"
-         data-edition="Limited to 3 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/0VpVTk0A">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 8 — Ivory+plum sculptural petals: 0VpVTk0A -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/0VpVTk0A"
+      data-name="Aile d'Ivoire"
+      data-desc="Ivory and plum in breathtaking tension — sculptural petals rise from deep velvet as if wings preparing for a final, magnificent flight."
+      data-fabric="Ivory Silk · Deep Plum Velvet · Hand-sculpted Silk Petals"
+      data-edition="Limited to 3 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/0VpVTk0A" alt="Aile d'Ivoire" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Aile d'Ivoire</h3>
-        <p class="card-poetic">Wings sculpted from silence and silk</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Wings sculpted from silence and silk</p>
       </div>
-    </div>
+    </article>
 
-    <div class="dress-card" data-id="9"
-         data-name="Or Lumière"
-         data-desc="Like stardust poured into a silhouette — this golden column gown is draped in thousands of hand-stitched luminous sequins."
-         data-fabric="Gold Sequin Mesh · Duchess Satin Base · Draped High Neck"
-         data-edition="Limited to 3 pieces worldwide"
-         data-img="https://www.genspark.ai/api/files/s/8N9qf9oQ">
-      <div class="card-image-wrap">
-        <div class="card-shimmer"></div>
+    <!-- DRESS 9 — Gold sequin halter draped: 8N9qf9oQ -->
+    <article class="dress-card"
+      data-img="https://www.genspark.ai/api/files/s/8N9qf9oQ"
+      data-name="Or Lumière"
+      data-desc="Like stardust poured into a silhouette — this golden column gown is draped in thousands of hand-stitched luminous sequins along a draped halter neckline."
+      data-fabric="Gold Sequin Mesh · Duchess Satin Base · Draped Halter · Full Train"
+      data-edition="Limited to 3 pieces worldwide">
+      <div class="card-img-wrap">
         <img src="https://www.genspark.ai/api/files/s/8N9qf9oQ" alt="Or Lumière" loading="lazy" />
-        <div class="card-gold-frame"></div>
-        <div class="card-light-sweep"></div>
+        <div class="card-frame"></div>
+        <div class="card-sweep"></div>
+        <div class="card-hover-overlay">
+          <span class="card-view-lbl">View Creation →</span>
+        </div>
       </div>
-      <div class="card-info">
+      <div class="card-caption">
         <h3 class="card-name">Or Lumière</h3>
-        <p class="card-poetic">Stardust captured in golden threads</p>
-        <div class="card-view">View Creation →</div>
+        <p class="card-poem">Stardust captured in golden threads</p>
       </div>
-    </div>
+    </article>
 
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  PRODUCT MODAL                          -->
-<!-- ═══════════════════════════════════════ -->
-<div id="product-modal" class="modal-overlay">
-  <div class="modal-close" id="modal-close">✕</div>
-  <div class="modal-container">
-    <div class="modal-image-panel">
-      <div class="modal-image-wrap">
-        <img id="modal-img" src="" alt="" />
-        <div class="modal-spotlight"></div>
-      </div>
-    </div>
-    <div class="modal-info-panel">
-      <div class="modal-eyebrow">HAUTE COUTURE CREATION</div>
-      <h2 id="modal-name" class="modal-name"></h2>
-      <div class="modal-divider"></div>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div class="modal-details">
-        <div class="modal-detail-row">
-          <span class="modal-detail-label">Matières</span>
-          <span id="modal-fabric" class="modal-detail-value"></span>
-        </div>
-        <div class="modal-detail-row">
-          <span class="modal-detail-label">Édition</span>
-          <span id="modal-edition" class="modal-detail-value edition-badge"></span>
-        </div>
-      </div>
-      <a href="#private-order" class="modal-cta" id="modal-order-btn">
-        <span>Request Private Order</span>
-        <div class="cta-glow"></div>
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════ -->
-<!--  BRAND STORY                            -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     BRAND STORY
+══════════════════════════════════════════ -->
 <section id="story">
   <canvas id="story-canvas"></canvas>
-  <div class="story-content">
+
+  <div class="story-wrap">
+    <!-- Gold emblem WMEgeyB3 -->
     <div class="story-emblem">
       <img src="https://www.genspark.ai/api/files/s/WMEgeyB3" alt="Nivora Gaaliche Emblem" />
     </div>
-    <div class="section-eyebrow" style="color: var(--gold)">L'HISTOIRE DE LA MAISON</div>
-    <h2 class="story-title">Born from the Flame</h2>
-    <div class="story-text-block">
-      <p class="story-paragraph">
+
+    <div class="story-text">
+      <span class="sec-eye" style="color:var(--gold)">L'HISTOIRE</span>
+      <h2 class="story-title">Born from the Flame</h2>
+
+      <p class="story-p">
         Nivora Gaaliche represents rebirth, elegance and the art of modern haute couture. Inspired by the eternal symbolism of the phoenix — a creature of fire, beauty and perpetual renaissance — every creation embodies strength, transformation and timeless beauty.
       </p>
-      <p class="story-paragraph">
-        Each piece is a singular act of devotion: hours of handwork, the finest fabrics sourced from the world's most revered ateliers, and the relentless pursuit of perfection in every stitch, every seam, every silhouette.
+      <p class="story-p">
+        Each piece is a singular act of devotion: hundreds of hours of handwork, the finest fabrics sourced from the world's most revered ateliers, and the relentless pursuit of perfection in every stitch, every seam, every silhouette.
       </p>
-      <p class="story-paragraph story-italic">
+      <blockquote class="story-quote">
         "A Nivora Gaaliche gown does not merely dress a woman — it transforms her."
-      </p>
+      </blockquote>
     </div>
-    <div class="story-brand-board">
-      <img src="https://www.genspark.ai/api/files/s/hRuLySO8" alt="Brand Identity" class="brand-board-img" />
+
+    <!-- Brand Identity Board hRuLySO8 -->
+    <div class="story-board">
+      <img src="https://www.genspark.ai/api/files/s/hRuLySO8" alt="Nivora Gaaliche Brand Identity" />
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  LUXURY EXPERIENCE                      -->
-<!-- ═══════════════════════════════════════ -->
-<section id="atelier">
-  <div class="section-header">
-    <div class="section-eyebrow">L'ATELIER</div>
-    <h2 class="section-title">The Luxury Experience</h2>
-    <p class="section-subtitle">A couture house is not built on fabric alone — it is built on philosophy.</p>
+<!-- ══════════════════════════════════════════
+     LUXURY EXPERIENCE — ATELIER
+══════════════════════════════════════════ -->
+<section id="atelier-section">
+  <div class="sec-header">
+    <span class="sec-eye">L'ATELIER</span>
+    <h2 class="sec-title">The Luxury Experience</h2>
+    <p class="sec-sub">A couture house is not built on fabric alone — it is built on philosophy.</p>
   </div>
 
   <div class="atelier-grid">
-    <div class="atelier-card">
+    <div class="atelier-item">
       <div class="atelier-icon">
-        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M30 5L35 20H50L38 29L43 44L30 35L17 44L22 29L10 20H25L30 5Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        </svg>
+        <svg viewBox="0 0 64 64"><path d="M32 4 L38 22 H56 L42 34 L48 52 L32 40 L16 52 L22 34 L8 22 H26 Z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
       </div>
-      <h3 class="atelier-card-title">Limited Collections</h3>
-      <p class="atelier-card-text">Each silhouette exists in no more than five iterations worldwide. Exclusivity is not a marketing strategy — it is our deepest commitment to the women who wear our name.</p>
+      <h3>Limited Collections</h3>
+      <p>Each silhouette exists in no more than five iterations worldwide. Exclusivity is not strategy — it is commitment.</p>
     </div>
-
-    <div class="atelier-card">
+    <div class="atelier-item">
       <div class="atelier-icon">
-        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 50 Q30 10 50 50" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <path d="M20 35 Q30 5 40 35" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <circle cx="30" cy="20" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        </svg>
+        <svg viewBox="0 0 64 64"><path d="M8 56 Q32 8 56 56" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M18 38 Q32 4 46 38" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="32" cy="22" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
       </div>
-      <h3 class="atelier-card-title">Noble Fabrics</h3>
-      <p class="atelier-card-text">Duchess satin from Lyon. Silk organza from Como. Velvet hand-loomed in artisan studios. Every material is chosen for the story it tells against the skin.</p>
+      <h3>Noble Fabrics</h3>
+      <p>Duchess satin from Lyon. Silk organza from Como. Velvet hand-loomed in artisan studios across Europe.</p>
     </div>
-
-    <div class="atelier-card">
+    <div class="atelier-item">
       <div class="atelier-icon">
-        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M15 45 L30 10 L45 45" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <path d="M20 30 L40 30" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="30" cy="52" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        </svg>
+        <svg viewBox="0 0 64 64"><path d="M16 56 L32 8 L48 56" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="22" y1="36" x2="42" y2="36" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="58" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
       </div>
-      <h3 class="atelier-card-title">Handcrafted Elegance</h3>
-      <p class="atelier-card-text">Hundreds of hours. Thousands of stitches. Each creation passes through the hands of our master artisans — people whose craft has been passed down through generations.</p>
+      <h3>Handcrafted Elegance</h3>
+      <p>Hundreds of hours. Thousands of stitches. Each creation passes through the hands of master artisans.</p>
     </div>
-
-    <div class="atelier-card">
+    <div class="atelier-item">
       <div class="atelier-icon">
-        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="30" cy="30" r="20" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <path d="M30 10 L33 20 L30 30 L27 20 Z" fill="currentColor" opacity="0.6"/>
-          <path d="M50 30 L40 33 L30 30 L40 27 Z" fill="currentColor" opacity="0.6"/>
-          <circle cx="30" cy="30" r="4" fill="currentColor" opacity="0.8"/>
-        </svg>
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M32 10 L35 22 L32 32 L29 22 Z" fill="currentColor" opacity="0.7"/><path d="M54 32 L42 35 L32 32 L42 29 Z" fill="currentColor" opacity="0.7"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg>
       </div>
-      <h3 class="atelier-card-title">Designed for Her</h3>
-      <p class="atelier-card-text">The Nivora Gaaliche woman is not defined by age, size, or occasion. She is defined by her unapologetic confidence and her desire to move through the world as a work of art.</p>
+      <h3>Designed for Her</h3>
+      <p>The Nivora Gaaliche woman moves through the world as a work of art — confident, singular, unforgettable.</p>
     </div>
   </div>
 
-  <!-- Fabric Texture Showcase -->
-  <div class="fabric-showcase">
-    <div class="fabric-item">
-      <img src="https://www.genspark.ai/api/files/s/6eq5vnEV" alt="Burgundy Phoenix Fabric" />
-      <div class="fabric-label">Phoenix Brocade</div>
+  <!-- Fabric textures row -->
+  <div class="fabric-row">
+    <div class="fabric-tile">
+      <img src="https://www.genspark.ai/api/files/s/6eq5vnEV"  alt="Phoenix Brocade Burgundy" />
+      <span>Phoenix Brocade</span>
     </div>
-    <div class="fabric-item">
-      <img src="https://www.genspark.ai/api/files/s/Otms9Gib" alt="Luxury Fabric" />
-      <div class="fabric-label">Royal Jacquard</div>
+    <div class="fabric-tile">
+      <img src="https://www.genspark.ai/api/files/s/Otms9Gib"  alt="Royal Jacquard" />
+      <span>Royal Jacquard</span>
     </div>
-    <div class="fabric-item">
-      <img src="https://www.genspark.ai/api/files/s/R45vmBPi" alt="Phoenix Pattern Fabric" />
-      <div class="fabric-label">Midnight Brocade</div>
+    <div class="fabric-tile">
+      <img src="https://www.genspark.ai/api/files/s/R45vmBPi"  alt="Midnight Brocade" />
+      <span>Midnight Brocade</span>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  PACKAGING SHOWCASE                     -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     PACKAGING — The Unboxing Ritual
+══════════════════════════════════════════ -->
 <section id="packaging">
-  <div class="section-header">
-    <div class="section-eyebrow">L'EXPÉRIENCE COMPLÈTE</div>
-    <h2 class="section-title">The Unboxing Ritual</h2>
-    <p class="section-subtitle">From the moment of delivery, Nivora Gaaliche envelops you in luxury. Every detail is considered, every element curated.</p>
+  <div class="sec-header">
+    <span class="sec-eye">L'EXPÉRIENCE COMPLÈTE</span>
+    <h2 class="sec-title">The Unboxing Ritual</h2>
+    <p class="sec-sub">From the moment of delivery, Nivora Gaaliche envelops you in luxury. Every detail considered, every element curated.</p>
   </div>
-  <div class="packaging-grid">
-    <div class="pack-item pack-large">
-      <img src="https://www.genspark.ai/api/files/s/DqQSglRv" alt="Nivora Gaaliche Compact Box" />
-      <div class="pack-caption">The Signature Compact</div>
+
+  <div class="pack-grid">
+    <!-- Compact box DqQSglRv -->
+    <div class="pack-card pack-large">
+      <img src="https://www.genspark.ai/api/files/s/DqQSglRv" alt="The Signature Compact" loading="lazy" />
+      <div class="pack-label">The Signature Compact</div>
     </div>
-    <div class="pack-item">
-      <img src="https://www.genspark.ai/api/files/s/eMZbRagk" alt="Presentation Box" />
-      <div class="pack-caption">The Couture Case</div>
+
+    <!-- Presentation case eMZbRagk -->
+    <div class="pack-card">
+      <img src="https://www.genspark.ai/api/files/s/eMZbRagk" alt="The Couture Case" loading="lazy" />
+      <div class="pack-label">The Couture Case</div>
     </div>
-    <div class="pack-item">
-      <img src="https://www.genspark.ai/api/files/s/taMc6hJr" alt="Gift Box" />
-      <div class="pack-caption">The Grand Écrin</div>
+
+    <!-- Gift box taMc6hJr -->
+    <div class="pack-card">
+      <img src="https://www.genspark.ai/api/files/s/taMc6hJr" alt="The Grand Écrin" loading="lazy" />
+      <div class="pack-label">The Grand Écrin</div>
     </div>
-    <div class="pack-item">
-      <img src="https://www.genspark.ai/api/files/s/Px7nlnVu" alt="Shopping Bag" />
-      <div class="pack-caption">The Maison Carrier</div>
+
+    <!-- Shopping bag Px7nlnVu -->
+    <div class="pack-card">
+      <img src="https://www.genspark.ai/api/files/s/Px7nlnVu" alt="The Maison Carrier" loading="lazy" />
+      <div class="pack-label">The Maison Carrier</div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  PRIVATE ORDER                          -->
-<!-- ═══════════════════════════════════════ -->
-<section id="private-order">
+<!-- ══════════════════════════════════════════
+     PRIVATE ORDER
+══════════════════════════════════════════ -->
+<section id="order">
   <canvas id="order-canvas"></canvas>
-  <div class="private-order-inner">
-    <div class="section-eyebrow" style="color:var(--gold)">COMMANDE PRIVÉE</div>
-    <h2 class="section-title" style="color:var(--ivory)">Request a Private Order</h2>
-    <p class="section-subtitle" style="color:rgba(255,255,255,0.55); max-width:560px; margin:0 auto 3rem;">
-      Each Nivora Gaaliche creation begins with a conversation. Tell us your vision, and we will bring it to life.
+  <div class="order-inner">
+    <span class="sec-eye" style="color:var(--gold)">COMMANDE PRIVÉE</span>
+    <h2 class="sec-title" style="color:var(--ivory)">Request a Private Order</h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,.45); max-width:540px; margin:0 auto 48px">
+      Each Nivora Gaaliche creation begins with a conversation. Tell us your vision — we will bring it to life.
     </p>
 
-    <form id="order-form" class="luxury-form" novalidate>
+    <form id="order-form" class="lux-form" novalidate>
       <div class="form-row">
-        <div class="form-group">
-          <input type="text" id="order-name" name="name" placeholder=" " required />
-          <label for="order-name">Full Name</label>
-          <div class="form-line"></div>
+        <div class="fg">
+          <input type="text"  name="name"      id="o-name"  placeholder=" " required />
+          <label for="o-name">Full Name</label>
+          <div class="fl"></div>
         </div>
-        <div class="form-group">
-          <input type="email" id="order-email" name="email" placeholder=" " required />
-          <label for="order-email">Email Address</label>
-          <div class="form-line"></div>
+        <div class="fg">
+          <input type="email" name="email"     id="o-email" placeholder=" " required />
+          <label for="o-email">Email Address</label>
+          <div class="fl"></div>
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <input type="text" id="order-country" name="country" placeholder=" " required />
-          <label for="order-country">Country</label>
-          <div class="form-line"></div>
+        <div class="fg">
+          <input type="text"  name="country"   id="o-country" placeholder=" " required />
+          <label for="o-country">Country</label>
+          <div class="fl"></div>
         </div>
-        <div class="form-group">
-          <input type="text" id="order-reference" name="reference" placeholder=" " />
-          <label for="order-reference">Dress Reference (Optional)</label>
-          <div class="form-line"></div>
+        <div class="fg">
+          <input type="text"  name="reference" id="o-ref"    placeholder=" " />
+          <label for="o-ref">Dress Reference (Optional)</label>
+          <div class="fl"></div>
         </div>
       </div>
-      <div class="form-group form-group-full">
-        <textarea id="order-message" name="message" placeholder=" " rows="5" required></textarea>
-        <label for="order-message">Your Vision</label>
-        <div class="form-line"></div>
+      <div class="fg fg-full">
+        <textarea name="message" id="o-msg" rows="5" placeholder=" " required></textarea>
+        <label for="o-msg">Your Vision</label>
+        <div class="fl"></div>
       </div>
-      <div class="form-submit-wrap">
-        <button type="submit" class="luxury-btn" id="order-submit">
-          <span>Submit Private Request</span>
-          <div class="cta-glow"></div>
-        </button>
+      <div class="form-cta">
+        <button type="submit" class="btn-gold" id="o-submit"><span>Submit Private Request</span></button>
       </div>
     </form>
 
-    <div id="order-success" class="form-success" style="display:none">
-      <div class="success-phoenix">
-        <canvas id="success-canvas" width="200" height="200"></canvas>
-      </div>
-      <p class="success-title">Votre demande a été reçue</p>
-      <p class="success-text">A member of the Nivora Gaaliche atelier will be in touch within 48 hours to begin your private consultation.</p>
+    <div id="order-ok" class="order-ok" style="display:none">
+      <canvas id="ok-canvas" width="200" height="200"></canvas>
+      <p class="ok-title">Votre demande a été reçue</p>
+      <p class="ok-body">A member of the Nivora Gaaliche atelier will contact you within 48 hours to begin your private consultation.</p>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  CONTACT                                -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
 <section id="contact">
   <div class="contact-inner">
-    <div class="section-eyebrow">CONTACT</div>
-    <h2 class="section-title">Get in Touch</h2>
+    <div class="sec-header">
+      <span class="sec-eye">CONTACT</span>
+      <h2 class="sec-title">Get in Touch</h2>
+    </div>
 
     <div class="contact-grid">
-      <div class="contact-info">
-        <div class="contact-detail">
-          <div class="contact-icon-wrap">
+      <div class="contact-details">
+        <div class="c-detail">
+          <div class="c-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div>
-            <div class="contact-label">Email</div>
-            <a href="mailto:nivoragaaliche@gmail.com" class="contact-value">nivoragaaliche@gmail.com</a>
+            <p class="c-label">Email</p>
+            <a href="mailto:nivoragaaliche@gmail.com" class="c-val">nivoragaaliche@gmail.com</a>
           </div>
         </div>
-        <div class="contact-detail">
-          <div class="contact-icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <div class="c-detail">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </div>
           <div>
-            <div class="contact-label">Instagram</div>
-            <a href="https://instagram.com/nivoragaaliche" target="_blank" class="contact-value">@nivoragaaliche</a>
+            <p class="c-label">Instagram</p>
+            <a href="https://instagram.com/nivoragaaliche" target="_blank" class="c-val">@nivoragaaliche</a>
           </div>
         </div>
-        <div class="contact-quote">
-          <blockquote>"Every great dress begins with a conversation."</blockquote>
-        </div>
+        <blockquote class="c-quote">"Every great dress begins with a conversation."</blockquote>
       </div>
 
-      <form id="contact-form" class="luxury-form contact-form-inline" novalidate>
-        <div class="form-group">
-          <input type="text" id="c-name" name="name" placeholder=" " required />
+      <form id="contact-form" class="lux-form" novalidate>
+        <div class="fg">
+          <input type="text"  name="name"    id="c-name"  placeholder=" " required />
           <label for="c-name">Your Name</label>
-          <div class="form-line"></div>
+          <div class="fl"></div>
         </div>
-        <div class="form-group">
-          <input type="email" id="c-email" name="email" placeholder=" " required />
+        <div class="fg">
+          <input type="email" name="email"   id="c-email" placeholder=" " required />
           <label for="c-email">Your Email</label>
-          <div class="form-line"></div>
+          <div class="fl"></div>
         </div>
-        <div class="form-group">
-          <textarea id="c-message" name="message" placeholder=" " rows="5" required></textarea>
-          <label for="c-message">Your Message</label>
-          <div class="form-line"></div>
+        <div class="fg">
+          <textarea name="message" id="c-msg" rows="5" placeholder=" " required></textarea>
+          <label for="c-msg">Your Message</label>
+          <div class="fl"></div>
         </div>
-        <button type="submit" class="luxury-btn">
-          <span>Send Message</span>
-          <div class="cta-glow"></div>
-        </button>
-        <div id="contact-success" class="contact-success-msg" style="display:none">Message sent — we will respond shortly.</div>
+        <button type="submit" class="btn-gold"><span>Send Message</span></button>
+        <p id="c-ok" class="c-ok-msg" style="display:none">Message sent — we will respond shortly.</p>
       </form>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ -->
-<!--  FOOTER                                 -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
 <footer id="footer">
-  <div class="footer-phoenix-canvas-wrap">
-    <canvas id="footer-canvas"></canvas>
-  </div>
+  <canvas id="footer-canvas"></canvas>
   <div class="footer-inner">
-    <div class="footer-logo-block">
+    <!-- OFFICIAL LOGO centered in footer -->
+    <div class="footer-logo-wrap">
       <img src="https://www.genspark.ai/api/files/s/nhA4kg7I" alt="Nivora Gaaliche" class="footer-logo" />
-      <div class="footer-brand-name">NIVORA GAALICHE</div>
-      <div class="footer-brand-sub">HAUTE COUTURE</div>
     </div>
-    <div class="footer-divider-line"></div>
-    <div class="footer-links">
+    <p class="footer-brand">NIVORA GAALICHE</p>
+    <p class="footer-tagline">HAUTE COUTURE</p>
+
+    <div class="footer-divider"></div>
+
+    <nav class="footer-nav">
       <a href="#collection">Collection</a>
       <span>·</span>
       <a href="#story">Maison</a>
       <span>·</span>
-      <a href="#atelier">Atelier</a>
-      <span>·</span>
-      <a href="#private-order">Commande Privée</a>
+      <a href="#order">Commande Privée</a>
       <span>·</span>
       <a href="#contact">Contact</a>
-    </div>
+    </nav>
+
     <div class="footer-socials">
-      <a href="mailto:nivoragaaliche@gmail.com" class="footer-social" aria-label="Email">
+      <a href="mailto:nivoragaaliche@gmail.com" class="soc-btn" aria-label="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </a>
-      <a href="https://instagram.com/nivoragaaliche" target="_blank" class="footer-social" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <a href="https://instagram.com/nivoragaaliche" target="_blank" class="soc-btn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       </a>
     </div>
-    <div class="footer-copy">© 2025 Nivora Gaaliche. All rights reserved. Each creation is protected by French Intellectual Property Law.</div>
+
+    <p class="footer-copy">© 2025 Nivora Gaaliche. All rights reserved. Protected by French Intellectual Property Law.</p>
   </div>
 </footer>
 
